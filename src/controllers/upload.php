@@ -64,17 +64,27 @@ if(Input::exists($_POST, 'upload')) {
                         } else {
                             $data['upload_thumbnail'] = $thumbnail_filename;
                         }
+                    } else if (is_video($upload_file)) {
+                        $thumbnail_filename = File::createVideoThumbnail($_FILES['upload_file']['tmp_name']);
+
+                        if ($thumbnail_filename === false) {
+                            $validation->addError("Unable to generate thumbnail");
+                        } else {
+                            $data['upload_thumbnail'] = $thumbnail_filename;
+                        }
                     } else {
-                        is_video($upload_file) ? $data['upload_thumbnail'] = 'default.png' : $data['upload_thumbnail'] = null;
+                        $data['upload_thumbnail'] = null;
                     }
 
-                    if(!File::moveFile('upload_file', "uploads", $filename)) {
-                        $validation->addError("Unable to upload file");
-                    } else {
-                        if(!$upload->newUpload($data)) {
-                            $validation->addError("Unable to make upload. Try again later.");
+                    if (empty($validation->errors())) {
+                        if(!File::moveFile('upload_file', "uploads", $filename)) {
+                            $validation->addError("Unable to upload file");
                         } else {
-                            Redirect::to(BASE_URL);
+                            if(!$upload->newUpload($data)) {
+                                $validation->addError("Unable to make upload. Try again later.");
+                            } else {
+                                Redirect::to(BASE_URL);
+                            }
                         }
                     }
                 }

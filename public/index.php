@@ -37,6 +37,8 @@ $image_extensions = [
 $allowed_upload_extensions = [
     'mp4',
     'webm',
+    'webp',
+    'gif',
     'jpg',
     'jpeg',
     'JPEG',

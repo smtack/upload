@@ -28,6 +28,43 @@ class File
         return false;
     }
 
+    public static function createVideoThumbnail(string $videoPath): string|false
+    {
+        $thumbnailFilename = self::createUniqueFilename() . ".jpg";
+        $thumbnailPath = UPLOAD_ROOT . '/thumbnails/' . $thumbnailFilename;
+        $input = escapeshellarg($videoPath);
+        $output = escapeshellarg($thumbnailPath);
+        $filter = escapeshellarg("scale=640:-1");
+
+        $command = "ffmpeg -y -ss 5 -i " . $input
+            . " -frames:v 1 -vf " . $filter
+            . " -q:v 3 " . $output . " 2>&1";
+
+        exec($command, $outputLines, $returnCode);
+        clearstatcache(true, $thumbnailPath);
+
+        if ($returnCode !== 0 || !is_file($thumbnailPath) || !filesize($thumbnailPath)) {
+            $command = "ffmpeg -y -i " . $input
+                . " -frames:v 1 -vf " . $filter
+                . " -q:v 3 " . $output . " 2>&1";
+
+            $outputLines = [];
+            exec($command, $outputLines, $returnCode);
+            clearstatcache(true, $thumbnailPath);
+        }
+
+        if ($returnCode !== 0 || !is_file($thumbnailPath) || !filesize($thumbnailPath)) {
+            error_log("FFmpeg thumbnail generation failed: " . implode("\n", $outputLines));
+            if (is_file($thumbnailPath)) {
+                unlink($thumbnailPath);
+            }
+
+            return false;
+        }
+
+        return $thumbnailFilename;
+    }
+
     public static function removeFile($path)
     {
         if(file_exists($path)) {
