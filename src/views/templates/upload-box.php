@@ -6,7 +6,7 @@
     <?php endif; ?>
 
     <h3>
-        <a href="view?id=<?php echo escape($upload->upload_id); ?>">
+        <a href="<?= base_url('/view?id=' . escape($upload->upload_id)) ?>">
             <?php if(strlen($upload->upload_title) > 32): ?>
                 <?php echo escape(substr($upload->upload_title, 0, 32)) . '...' ?>
             <?php else: ?>
@@ -16,7 +16,9 @@
     </h3>
 
     <h5>
-        Uploaded by <a href="/profile?u=<?php echo escape($upload->user_username); ?>"><?php echo escape($upload->user_username); ?></a>
+        Uploaded by <a href="<?= base_url('/profile?u=' . escape($upload->user_username)) ?>">
+            <?php echo escape($upload->user_username); ?>
+        </a>
         &bull; <?= Core\Date::timeAgo(escape($upload->upload_date)) ?>
     </h5>
 

@@ -67,10 +67,10 @@ if(Input::exists($_POST, 'upload')) {
                     } else if (is_video($upload_file)) {
                         $thumbnail_filename = File::createVideoThumbnail($_FILES['upload_file']['tmp_name']);
 
-                        if ($thumbnail_filename === false) {
-                            $validation->addError("Unable to generate thumbnail");
-                        } else {
+                        if ($thumbnail_filename) {
                             $data['upload_thumbnail'] = $thumbnail_filename;
+                        } else {
+                            $data['upload_thumbnail'] = 'default.png';
                         }
                     } else {
                         $data['upload_thumbnail'] = null;

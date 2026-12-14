@@ -3,7 +3,7 @@
 <div class="form">
     <h2>Update Profile</h2>
 
-    <form action="<?php $_SERVER['PHP_SELF']; ?>" method="POST">
+    <form action="<?php server_self() ?>" method="POST">
         <?php if(isset($validation)): ?>
             <?php foreach($validation->errors() as $message): ?>
                 <div class="form-group">
@@ -29,7 +29,7 @@
 <div class="form">
     <h2>Upload Profile Picture</h2>
 
-    <form enctype="multipart/form-data" action="<?php $_SERVER['PHP_SELF']; ?>" method="POST">
+    <form enctype="multipart/form-data" action="<?php server_self() ?>" method="POST">
         <?php if(isset($picture_validation)): ?>
             <?php foreach($picture_validation->errors() as $message): ?>
                 <div class="form-group">
@@ -49,7 +49,7 @@
 <div class="form">
     <h2>Change Password</h2>
 
-    <form action="<?php $_SERVER['PHP_SELF']; ?>" method="POST">
+    <form action="<?php server_self() ?>" method="POST">
         <?php if(isset($password_validation)): ?>
             <?php foreach($password_validation->errors() as $message): ?>
                 <div class="form-group">
@@ -75,7 +75,7 @@
 <div class="form">
     <h2>Delete Profile</h2>
 
-    <form action="<?php $_SERVER['PHP_SELF']; ?>" method="POST">
+    <form action="<?php server_self() ?>" method="POST">
         <?php if(isset($delete_validation)): ?>
             <?php foreach($delete_validation->errors() as $message): ?>
                 <div class="form-group">

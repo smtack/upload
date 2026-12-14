@@ -1,120 +1,213 @@
+#video-container {
+    position: relative;
+    width: 100%;
+}
+
 #video {
-  width: 100%;
-  border-radius: 5px;
+    display: block;
+    width: 100%;
+    border-radius: 5px;
+}
+
+.progress {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    padding: 0 0;
+    box-sizing: border-box;
+    cursor: pointer;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    touch-action: none;
+}
+
+.progress:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.progress-track {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+}
+
+#progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: white;
+    border-radius: 5px;
+}
+
+#progress-handle {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 12px;
+    height: 12px;
+    background-color: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
 }
 
 .controls {
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  width: 100%;
-  height: 2rem;
-  position: relative;
-  background-color: #000;
-  border-radius: 5px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    width: 100%;
+    height: 2rem;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border-radius: 0 0 5px 5px;
+}
+
+#video-controls,
+.progress {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.3s ease,
+        visibility 0s linear 0.3s;
+}
+
+#video-container:hover #video-controls,
+#video-container:hover .progress {
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity 0.3s ease,
+        visibility 0s;
 }
 
 .controls[data-state="hidden"] {
-  display: none;
+    display: none;
 }
 
 .controls button {
-  width: 1.5rem;
-  height: 1.5rem;
-  margin: .5rem;
-  text-align: center;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  border: none;
-  cursor: pointer;
-  color: transparent;
-  background-color: transparent;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: .5rem;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border: none;
+    cursor: pointer;
+    color: transparent;
+    background-color: transparent;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
 .controls button:hover,
 .controls button:focus {
-  opacity: 0.75;
+    opacity: 0.75;
+}
+
+.controls button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
 }
 
 .controls button[data-state="play"] {
-  background-image: url("../img/icons/play.svg");
+    background-image: url("../img/icons/play.svg");
 }
 
 .controls button[data-state="pause"] {
-  background-image: url("../img/icons/pause.svg");
+    background-image: url("../img/icons/pause.svg");
 }
 
-.controls button[data-state="stop"] {
-  background-image: url("../img/icons/stop.svg");
+.controls button[data-state="muted"] {
+    background-image: url("../img/icons/mute.svg");
 }
 
-.controls button[data-state="mute"] {
-  background-image: url("../img/icons/mute.svg");
-}
-
-.controls button[data-state="unmute"] {
-  background-image: url("../img/icons/unmute.svg");
-}
-
-.controls button[data-state="vol-up"] {
-  background-image: url("../img/icons/volume-inc.svg");
-}
-
-.controls button[data-state="vol-down"] {
-  background-image: url("../img/icons/volume-dec.svg");
+.controls button[data-state="unmuted"] {
+    background-image: url("../img/icons/unmute.svg");
 }
 
 .controls button[data-state="go-fullscreen"] {
-  background-image: url("../img/icons/fullscreen.svg");
+    background-image: url("../img/icons/fullscreen.svg");
 }
 
-.controls .progress {
-  flex-grow: 1;
-  cursor: pointer;
-  border-radius: 5px;
-  height: 80%;
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.controls progress {
-  display: block;
-  width: 90%;
-  height: 100%;
-  border: none;
-  color: #ffffff;
-  margin: 0 auto;
+.mute-button {
+    width: 24px;
+    height: 24px;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border: none;
+    cursor: pointer;
 }
 
-.controls progress::-webkit-progress-bar {
-  background-color: #000000;
+.volume-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.controls progress::-moz-progress-bar {
-  background-color: #ffffff;
+.volume-slider {
+    width: 80px;
+    cursor: pointer;
+    accent-color: white;
 }
 
-.controls progress::-webkit-progress-value {
-  background-color: #ffffff;
+.video-time {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: white;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    margin-left: 12px;
+}
+
+#fs {
+    margin-left: auto;
 }
 
 figure:fullscreen {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  max-width: 100%;
-  height: 100%;
-  background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 100%;
+    height: 100%;
+    background-color: transparent;
 }
 
 figure:fullscreen video {
-  margin-top: auto;
-  margin-bottom: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+    max-height: 100%;
+    object-fit: contain;
 }
 
 figure:fullscreen .controls {
-  position: absolute;
-  bottom: 0;
+    position: absolute;
+    bottom: 0;
 }

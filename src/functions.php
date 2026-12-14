@@ -13,6 +13,11 @@ function dd($value) {
     die();
 }
 
+// Return Base URL
+function base_url($path = null) {
+    return BASE_URL . $path;
+}
+
 // Return Base Path
 function base_path($path) {
     return BASE_PATH . $path;
@@ -20,7 +25,12 @@ function base_path($path) {
 
 // Return asset path
 function asset($path) {
-    return '/assets/' . $path;
+    return APP_ROOT . '/assets/' . $path;
+}
+
+// Return $_SERVER['PHP_SELF']
+function server_self() {
+    return $_SERVER['PHP_SELF'];
 }
 
 // Check for a value in a multidimensional array

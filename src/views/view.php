@@ -14,7 +14,7 @@
         <div class="upload-user-info">
             <img class="upload-profile-picture" src="<?php echo BASE_URL ?>/uploads/profile-pictures/<?php echo escape($upload_data->user_profile_picture); ?>" alt="Profile Picture">
             <div class="upload-user-header">
-                <span class="upload-user"><a href="/profile?u=<?php echo escape($upload_data->user_username); ?>"><?php echo escape($upload_data->user_name); ?></a></span>
+                <span class="upload-user"><a href="<?= base_url('/profile?u=' . escape($upload_data->user_username)) ?>"><?= escape($upload_data->user_name) ?></a></span>
                 <span class="upload-date"><?= Core\Date::format($upload_data->upload_date) ?></span>
             </div>
         </div>
@@ -22,7 +22,7 @@
     </div>
 
     <div class="rating">
-        <form name="starForm" id="starForm" class="star-rating" action="/rate" method="GET">
+        <form name="starForm" id="starForm" class="star-rating" action="<?= base_url('/rate') ?>" method="GET">
             <input type="hidden" name="id" value="<?= escape($upload_data->upload_id) ?>" data-upload-id="<?= escape($upload_data->upload_id) ?>">
             <?php foreach(range(5, 1) as $rating): ?>
                 <?php @$is_checked = ($users_rating !== false) && ($users_rating->rating_number === $rating); ?>
@@ -46,7 +46,7 @@
         <?php if($user->loggedIn()): ?>
             <?php $is_favorited = (bool) findValue($favorite_data, 'favorite_user', $user->data()->user_id); ?>
             <a
-                href="/favorite?id=<?= escape($upload_data->upload_id) ?>"
+                href="<?= base_url('/favorite?id=' . escape($upload_data->upload_id)) ?>"
                 id="favoriteBtn"
                 data-upload-id="<?= escape($upload_data->upload_id) ?>"
                 data-favorited="<?= $is_favorited ? 'true' : 'false' ?>"
@@ -62,7 +62,7 @@
                 Favorite
             </a>
 
-            <img src="<?= asset('img/download.svg') ?>"> <a href="/download?f=<?php echo urlencode($upload_data->upload_file); ?>">Download</a>
+            <img src="<?= asset('img/download.svg') ?>"> <a href="<?= base_url('/download?f=' . urlencode($upload_data->upload_file)) ?>">Download</a>
         <?php else: ?>
             <img src="<?= asset('img/unfavorite.svg') ?>"> <?php echo count($favorite_data); ?>
         <?php endif; ?>
@@ -72,7 +72,7 @@
 <div class="comments">
     <?php if($user->loggedIn()): ?>
         <div class="form">
-            <form action="<?php $_SERVER['PHP_SELF']; ?>" method="POST">
+            <form action="<?php server_self() ?>" method="POST">
                 <?php if(isset($validation)): ?>
                     <?php foreach($validation->errors() as $message): ?>
                         <div class="form-group">
@@ -99,14 +99,14 @@
                 <img class="comment-profile-picture" src="<?php echo BASE_URL; ?>/uploads/profile-pictures/<?php echo escape($comment->user_profile_picture); ?>" alt="Profile Picture">
                 <div class="comment-content">
                     <div class="comment-header">
-                        <span class="comment-user"><a href="/profile?u=<?php echo escape($comment->user_username); ?>"><?php echo escape($comment->user_name); ?></a></span>
+                        <span class="comment-user"><a href="<?= base_url('/profile?u=' . escape($comment->user_username)) ?>"><?= escape($comment->user_name) ?></a></span>
                         <span class="comment-date"><?= Core\Date::format($comment->comment_date) ?></span>
                     </div>
                     <p class="comment-text"><?php echo escape($comment->comment_text); ?></p>
                     <span class="comment-options">
                         <?php if($user->loggedIn()): ?>
                             <?php if($user->data()->user_id === $comment->comment_by): ?>
-                                <a href="/edit-comment?id=<?php echo escape($comment->comment_id); ?>">Edit</a>
+                                <a href="<?= base_url('/edit-comment?id=' . escape($comment->comment_id)) ?>">Edit</a>
                             <?php endif; ?>
                         <?php endif; ?>
                     </span>

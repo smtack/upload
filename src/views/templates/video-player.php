@@ -1,26 +1,60 @@
+<?php
+$extension = strtolower(pathinfo($upload_data->upload_file, PATHINFO_EXTENSION));
+
+$mimeTypes = [
+    'mp4' => 'video/mp4',
+    'webm' => 'video/webm',
+];
+
+$mimeType = $mimeTypes[$extension] ?? 'video/mp4';
+?>
+
 <figure id="video-container">
-    <video
-        id="video"
-        controls
-        preload="metadata">
+    <video id="video" preload="metadata">
         <source
-            src="<?php echo BASE_URL ?>/uploads/uploads/<?php echo escape($upload_data->upload_file) ?>"
-            type="video/mp4">
-        </source>
+            src="<?= BASE_URL ?>/uploads/uploads/<?= escape($upload_data->upload_file) ?>"
+            type="<?= $mimeType ?>">
     </video>
 
-    <div id="video-controls" class="controls" data-state="hidden">
-        <button id="toggle-play" type="button" data-state="play"></button>
-        <button id="stop" type="button" data-state="stop"></button>
-        <div class="progress">
-            <progress id="progress" value="0">
-                <span id="progress-bar"></span>
-            </progress>
+    <div
+        class="progress"
+        id="progress-container"
+        role="slider"
+        tabindex="0"
+        aria-label="Video progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        aria-valuetext="0:00"
+    >
+        <div class="progress-track">
+            <div id="progress-bar"></div>
+            <div id="progress-handle"></div>
         </div>
-        <button id="mute" type="button" data-state="mute"></button>
-        <button id="vol-dec" type="button" data-state="vol-down"></button>
-        <button id="vol-inc" type="button" data-state="vol-up"></button>
-        <button id="fs" type="button" data-state="go-fullscreen"></button>
+    </div>
+
+    <div id="video-controls" class="controls" data-state="hidden">
+        <button id="toggle-play" type="button" data-state="play" aria-label="Play"></button>
+
+        <div class="volume-control">
+            <button class="mute-button" type="button" data-state="unmuted" aria-label="Mute"></button>
+            
+            <input
+                type="range"
+                class="volume-slider"
+                min="0"
+                max="1"
+                step="0.01"
+                value="1"
+                aria-label="Volume"
+            >
+        </div>
+
+        <div class="video-time">
+            <span id="current-time">0:00</span>/<span id="duration">0:00</span>
+        </div>
+        
+        <button id="fs" type="button" data-state="go-fullscreen" aria-label="Go Fullscreen"></button>
     </div>
 </figure>
 

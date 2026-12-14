@@ -22,9 +22,9 @@
                         <?php endif; ?>
                     </div>
                     <div id="user-info">
-                        <h3><a href="/view?id=<?php echo escape($upload_result->upload_id); ?>"><?php echo escape($upload_result->upload_title); ?></a></h3>
+                        <h3><a href="<?= base_url('/view?id=' . escape($upload_result->upload_id)) ?>"><?= escape($upload_result->upload_title) ?></a></h3>
                         <h5>
-                            By <a href="/profile?u=<?php echo escape($upload_result->user_username); ?>"><?php echo escape($upload_result->user_name); ?></a>
+                            By <a href="<?= base_url('/profile?u=' . escape($upload_result->user_username)) ?>"><?= escape($upload_result->user_name) ?></a>
                             &bull; <?= Core\Date::timeAgo(escape($upload_result->upload_date)) ?>
                         </h5>
                         <h5><?php echo($upload_result->upload_views == 1) ? escape($upload_result->upload_views) . ' View' : escape($upload_result->upload_views) . ' Views'; ?></h5>
@@ -47,8 +47,8 @@
                         <?php endif; ?>
                     </div>
                     <div id="user-info">
-                        <h3><a href="/profile?u=<?php echo escape($user_result->user_username); ?>"><?php echo escape($user_result->user_name); ?></a></h3>
-                        <h4><?php echo escape($user_result->user_username); ?></h4>
+                        <h3><a href="<?= base_url('/profile?u=' . escape($user_result->user_username)) ?>"><?= escape($user_result->user_name) ?></a></h3>
+                        <h4><?= escape($user_result->user_username) ?></h4>
                         <h5>Joined <?= Core\Date::timeAgo(escape($user_result->user_joined)) ?></h5>
                     </div>
                 </div>

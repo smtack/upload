@@ -2,16 +2,20 @@ const videoContainer = document.getElementById('video-container');
 const video = document.getElementById('video');
 const videoControls = document.getElementById('video-controls');
 const togglePlayBtn = document.getElementById('toggle-play');
-const stop = document.getElementById('stop');
-const mute = document.getElementById('mute');
-const volInc = document.getElementById('vol-inc');
-const volDec = document.getElementById('vol-dec');
-const progress = document.getElementById('progress');
+const muteButton = document.querySelector('.mute-button');
+const volumeSlider = document.querySelector('.volume-slider');
+const progressContainer = document.getElementById('progress-container');
+const progressBar = document.getElementById('progress-bar');
+const progressHandle = document.getElementById('progress-handle');
+const currentTimeDisplay = document.getElementById('current-time');
+const durationDisplay = document.getElementById('duration');
 const fullscreen = document.getElementById('fs');
 
 video.controls = false;
 
 videoControls.setAttribute("data-state", "visible");
+
+let isSeeking = false;
 
 if (!document?.fullscreenEnabled) {
     fullscreen.style.display = "none";
@@ -25,27 +29,6 @@ togglePlayBtn.addEventListener('click', (e) => {
     }
 })
 
-stop.addEventListener('click', (e) => {
-    video.pause();
-    video.currentTime = 0;
-    progress.value = 0;
-
-    changeButtonState("play-pause");
-})
-
-mute.addEventListener('click', (e) => {
-    video.muted = !video.muted;
-    changeButtonState("mute");
-})
-
-volInc.addEventListener('click', (e) => {
-    alterVolume("+");
-})
-
-volDec.addEventListener('click', (e) => {
-    alterVolume("-");
-})
-
 video.addEventListener('play', () => {
     changeButtonState("play-pause");
 })
@@ -54,32 +37,91 @@ video.addEventListener('pause', () => {
     changeButtonState("play-pause");
 })
 
+muteButton.addEventListener('click', () => {
+    video.muted = !video.muted;
+});
+
+volumeSlider.addEventListener('input', () => {
+    video.volume = Number(volumeSlider.value);
+    video.muted = video.volume === 0;
+});
+
+video.addEventListener('volumechange', () => {
+    muteButton.dataset.state = video.muted ? 'muted' : 'unmuted';
+    volumeSlider.value = video.volume;
+});
+
 video.addEventListener('loadedmetadata', () => {
-    progress.setAttribute("max", video.duration);
+    durationDisplay.textContent = formatTime(video.duration);
+    updateProgress();
 })
 
 video.addEventListener('timeupdate', () => {
-    if (!progress.getAttribute("max")) {
-        progress.setAttribute("max", video.duration)
+    currentTimeDisplay.textContent = formatTime(video.currentTime);
+    updateProgress();
+})
+
+video.addEventListener('seeking', () => {
+    updateProgress();
+})
+
+video.addEventListener('seeked', () => {
+    updateProgress();
+})
+
+progressContainer.addEventListener('pointerdown', (event) => {
+    isSeeking = true;
+
+    progressContainer.setPointerCapture(event.pointerId);
+
+    seekVideo(event);
+});
+
+progressContainer.addEventListener('pointermove', (event) => {
+    if (isSeeking) {
+        seekVideo(event);
+    }
+})
+
+progressContainer.addEventListener('pointerup', () => {
+    isSeeking = false;
+});
+
+progressContainer.addEventListener('pointercancel', () => {
+    isSeeking = false;
+});
+
+progressContainer.addEventListener('keydown', (event) => {
+    if (!video.duration || !isFinite(video.duration)) return;
+
+    let newTime = video.currentTime;
+
+    switch (event.key) {
+        case 'ArrowLeft':
+            newTime -= 5;
+            break;
+
+        case 'ArrowRight':
+            newTime += 5;
+            break;
+
+        case 'Home':
+            newTime = 0;
+            break;
+
+        case 'End':
+            newTime = video.duration;
+            break;
+
+        default:
+            return;
     }
 
-    progress.value = video.currentTime;
-})
+    event.preventDefault();
 
-video.addEventListener('volumechange', () => {
-    checkVolume();
-})
-
-progress.addEventListener('click', (e) => {
-    if (!Number.isFinite(video.duration)) {
-        return;
-    }
-
-    const rect = progress.getBoundingClientRect();
-    const pos = (e.pageX - rect.left) / progress.offsetWidth;
-
-    video.currentTime = pos * video.duration;
-})
+    video.currentTime = Math.max(0, Math.min(newTime, video.duration));
+    updateProgress();
+});
 
 fullscreen.addEventListener('click', (e) => {
     if (document.fullscreenElement !== null) {
@@ -96,27 +138,52 @@ function changeButtonState(type) {
         } else {
             togglePlayBtn.setAttribute("data-state", "pause");
         }
-    } else if (type === "mute") {
-        mute.setAttribute("data-state", video.muted ? "unmute" : "mute");
     }
 }
 
-function checkVolume(dir) {
-    if (dir) {
-        const currentVolume = Math.floor(video.volume * 10) / 10;
+function formatTime(time) {
+    if (!Number.isFinite(time)) return '0:00';
 
-        if (dir === "+" && currentVolume < 1) {
-            video.volume += 0.1;
-        } else if (dir === "-" && currentVolume > 0) {
-            video.volume -= 0.1;
-        }
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
 
-        video.muted = currentVolume <= 0;
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function updateProgress() {
+    if (!video.duration || !isFinite(video.duration)) return;
+
+    const percentage = (video.currentTime / video.duration) * 100;
+
+    progressBar.style.width = `${percentage}%`;
+    progressHandle.style.left = `${percentage}%`;
+
+    progressContainer.setAttribute('aria-valuenow', percentage.toFixed(1));
+    progressContainer.setAttribute('aria-valuetext', formatTime(video.currentTime));
+}
+
+function seekVideo(event) {
+    if (!video.duration || !isFinite(video.duration)) return;
+
+    const rect = progressContainer.getBoundingClientRect();
+
+    let position = (event.clientX - rect.left) / rect.width;
+
+    position = Math.max(0, Math.min(1, position));
+
+    const newTime = position * video.duration;
+
+    if (video.seekable.length > 0) {
+        const lastRange = video.seekable.length - 1;
+
+        const start = video.seekable.start(lastRange);
+        const end = video.seekable.end(lastRange);
+
+        video.currentTime = Math.max(start, Math.min(newTime, end));
     }
 
-    changeButtonState("mute");
+    updateProgress();
 }
 
-function alterVolume(dir) {
-    checkVolume(dir);
-}
+volumeSlider.value = video.volume;
+muteButton.dataset.state = video.muted ? 'muted' : 'unmuted';

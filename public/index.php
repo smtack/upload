@@ -75,6 +75,17 @@ if (!$user->loggedIn()) {
 
 $routes = require base_path('src/routes.php');
 
-$uri = parse_url($_SERVER['REQUEST_URI'])['path'];
+$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+$basePath = rtrim(APP_ROOT, '/');
+
+if ($basePath !== '' && (
+    $uri === $basePath ||
+    str_starts_with($uri, $basePath . '/')
+)) {
+    $uri = substr($uri, strlen($basePath));
+}
+
+$uri = '/' . trim($uri, '/');
 
 Router::route($uri, $routes);

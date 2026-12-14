@@ -24,11 +24,11 @@
     <div class="header">
         <div class="left-header">
             <span class="toggle-side-menu">&#9776;</span>
-            <h1 id="logo"><a href="/">Upload</a></h1>
+            <h1 id="logo"><a href="<?= base_url() ?>">Upload</a></h1>
         </div>
 
         <div class="search">
-            <form action="/search" method="GET">
+            <form action="<?= base_url('/search') ?>" method="GET">
                 <input type="text" name="s" placeholder="Search" value="<?php echo isset($keywords) ? str_replace('%', '', $keywords) : ''; ?>">
             </form>
         </div>
@@ -37,38 +37,38 @@
             <?php if($user->loggedIn()): ?>
                 <span class="toggle-menu"><img src="uploads/profile-pictures/<?php echo escape($user->data()->user_profile_picture); ?>" alt="Toggle Menu"></span>
             <?php else: ?>
-                <a href="/signup"><button>Sign Up</button></a>
-                <a href="/login"><button>Log In</button></a>
+                <a href="<?= base_url('/signup') ?>"><button>Sign Up</button></a>
+                <a href="<?= base_url('/login') ?>"><button>Log In</button></a>
             <?php endif; ?>
         </div>
     </div>
 
     <div class="menu">
         <ul>
-            <a href="/profile?u=<?php echo escape($user->data()->user_username); ?>"><li>Your Profile</li></a>
-            <a href="/update-profile"><li>Update Profile</li></a>
-            <a href="/logout"><li>Log Out</li></a>
+            <a href="<?= base_url('/profile?u=' . urlencode($user->data()->user_username)) ?>"><li>Your Profile</li></a>
+            <a href="<?= base_url('/update-profile') ?>"><li>Update Profile</li></a>
+            <a href="<?= base_url('/logout') ?>"><li>Log Out</li></a>
         </ul>
     </div>
 
     <div class="side-menu">
         <ul>
-            <a href="/"><li><img src="<?= asset('img/home.svg') ?>" alt="Home">Home</li></a>
-            <a href="/latest"><li><img src="<?= asset('img/all.svg') ?>" alt="Latest Uploads">Latest Uploads</li></a>
-            <a href="/popular"><li><img src="<?= asset('img/popular.svg') ?>" alt="Popular Uploads">Most Viewed</li></a>
-            <a href="/top"><li><img src="<?= asset('img/star.svg') ?>" alt="Top Uploads">Top Rated</li></a>
+            <a href="<?= base_url() ?>"><li><img src="<?= asset('img/home.svg') ?>" alt="Home">Home</li></a>
+            <a href="<?= base_url('/latest') ?>"><li><img src="<?= asset('img/all.svg') ?>" alt="Latest Uploads">Latest Uploads</li></a>
+            <a href="<?= base_url('/popular') ?>"><li><img src="<?= asset('img/popular.svg') ?>" alt="Popular Uploads">Most Viewed</li></a>
+            <a href="<?= base_url('/top') ?>"><li><img src="<?= asset('img/star.svg') ?>" alt="Top Uploads">Top Rated</li></a>
 
             <?php if($user->loggedIn()): ?>
                 <hr class="h-rule">
-                <a href="/upload"><li><img src="<?= asset('img/upload.svg') ?>" alt="Upload">New Upload</li></a>
-                <a href="/your-uploads"><li><img src="<?= asset('img/your-uploads.svg') ?>" alt="Your Uploads">Your Uploads</li></a>
-                <a href="/favorites"><li><img src="<?= asset('img/favorite.svg') ?>" alt="Favorites">Favorites</li></a>
-                <a href="/follows"><li><img src="<?= asset('img/follows.svg') ?>" alt="Follows">Following</li></a>
+                <a href="<?= base_url('/upload') ?>"><li><img src="<?= asset('img/upload.svg') ?>" alt="Upload">New Upload</li></a>
+                <a href="<?= base_url('/your-uploads') ?>"><li><img src="<?= asset('img/your-uploads.svg') ?>" alt="Your Uploads">Your Uploads</li></a>
+                <a href="<?= base_url('/favorites') ?>"><li><img src="<?= asset('img/favorite.svg') ?>" alt="Favorites">Favorites</li></a>
+                <a href="<?= base_url('/follows') ?>"><li><img src="<?= asset('img/follows.svg') ?>" alt="Follows">Following</li></a>
             <?php endif; ?>
         </ul>
 
         <div class="footer">
-            <p>&copy; <?php echo date('Y'); ?> Upload</p>
+            <p>&copy; <?= date('Y') ?> Upload</p>
         </div>
     </div>
 

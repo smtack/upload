@@ -12,7 +12,7 @@
 
         <?php if($user->loggedIn()): ?>
             <?php if($user->data()->user_username !== $profile->user_username): ?>
-                <a class="button-link" href="/follow?u=<?= escape($profile->user_id) ?>">
+                <a class="button-link" href="<?= base_url('/follow?u=' . escape($profile->user_id)) ?>">
                     <?= (findValue($follows_data, 'follow_user', $user->data()->user_id)) ? 'Unfollow' : 'Follow' ?>
                 </a>
             <?php endif; ?>

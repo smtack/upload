@@ -256,7 +256,10 @@ class Upload
 
     public function getComments(int $id)
     {
-        $comments = $this->db->query("SELECT * FROM comments LEFT JOIN users ON comments.comment_by = users.user_id WHERE comment_upload = ?", [$id]);
+        $comments = $this->db->query(
+            "SELECT * FROM comments LEFT JOIN users ON comments.comment_by = users.user_id WHERE comment_upload = ? ORDER BY comment_date DESC",
+            [$id]
+        );
 
         if($comments->count()) {
             return $comments->results();
