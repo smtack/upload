@@ -1,4 +1,4 @@
-CREATE DATABASE `upload`;
+CREATE DATABASE IF NOT EXISTS upload;
 
 USE `upload`;
 

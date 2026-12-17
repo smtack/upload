@@ -5,8 +5,8 @@ use Models\User;
 
 const BASE_PATH = __DIR__ . '/../';
 
-require BASE_PATH . '/config/config.php';
 require BASE_PATH . '/vendor/autoload.php';
+require BASE_PATH . '/src/config.php';
 require BASE_PATH . '/src/functions.php';
 
 // Error Reporting
@@ -32,6 +32,7 @@ $image_extensions = [
     'png',
     'PNG',
     'avif',
+    'webp',
 ];
 
 $allowed_upload_extensions = [
@@ -76,16 +77,5 @@ if (!$user->loggedIn()) {
 $routes = require base_path('src/routes.php');
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-
-$basePath = rtrim(APP_ROOT, '/');
-
-if ($basePath !== '' && (
-    $uri === $basePath ||
-    str_starts_with($uri, $basePath . '/')
-)) {
-    $uri = substr($uri, strlen($basePath));
-}
-
-$uri = '/' . trim($uri, '/');
 
 Router::route($uri, $routes);

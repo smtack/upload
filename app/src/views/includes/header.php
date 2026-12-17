@@ -45,7 +45,7 @@
 
     <div class="menu">
         <ul>
-            <a href="<?= base_url('/profile?u=' . urlencode($user->data()->user_username)) ?>"><li>Your Profile</li></a>
+            <a href="<?= base_url('/profile?u=' . escape($user->data()->user_username)) ?>"><li>Your Profile</li></a>
             <a href="<?= base_url('/update-profile') ?>"><li>Update Profile</li></a>
             <a href="<?= base_url('/logout') ?>"><li>Log Out</li></a>
         </ul>

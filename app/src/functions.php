@@ -25,7 +25,7 @@ function base_path($path) {
 
 // Return asset path
 function asset($path) {
-    return APP_ROOT . '/assets/' . $path;
+    return "/assets/$path";
 }
 
 // Return $_SERVER['PHP_SELF']
